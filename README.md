@@ -24,6 +24,22 @@ npm test
 npm run test:ui
 ```
 
+Version actuelle : ll-v4 (?v= de index.html ; cache du service worker logic-lab-v4).
+
 ## Live
 
 https://passcool17.github.io/logic-lab-camille/
+
+## Liens entre les 3 applis de Camille (ll-v4)
+
+Les 3 applis (Atelier Logique, L’atelier des preuves, Logic Theorist · Camille) se répondent par 15 liens vérifiés, décrits dans `liens.json` (même fichier dans les 3 dépôts) :
+
+- chaque lien porte une étiquette (fait historique établi, même contenu logique ou rapprochement pédagogique) et sa source ;
+- un lien s’ouvre dans un tiroir du bas (glisser vers le bas pour fermer) avec la raison, la source et « Ouvrir dans … » ;
+- liens profonds `#/<vue>/<élément>` avec `?de=&retour=` : une puce « ← Retour à … » reste visible à l’arrivée ;
+- pied de page commun « Les 3 applis de Camille » ;
+- `liens.json`, `js/liens.js` et `liens.css` sont dans le cache du service worker (hors ligne, aucune requête externe).
+
+Tests : `node tests/liens.mjs` (tous les liens dans les deux sens, puce retour, sauvegarde intacte, glisser, clair/sombre) et `node tests/offline.mjs` (hors ligne). Ils utilisent `playwright-core` et `/usr/bin/google-chrome`, avec un serveur statique sur le dossier parent des 3 dépôts (racine `http://127.0.0.1:38791/` par défaut, ou en argument : `node tests/liens.mjs https://passcool17.github.io/`).
+
+Le bloc « Pour t’entraîner » est remplacé par ce pied de page commun. Un lien vers une leçon compte comme une leçon ouverte (même effet qu’un toucher).

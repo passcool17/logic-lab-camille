@@ -103,7 +103,7 @@ async function main() {
 
   await check('onglet validité + modus ponens', async () => {
     await page.getByRole('tab', { name: 'Validité' }).click();
-    await page.getByRole('button', { name: 'Modus ponens' }).click();
+    await page.getByRole('button', { name: 'Modus ponens', exact: true }).click();
     await page.waitForSelector('#validite-result:not([hidden])');
     const text = await page.locator('#validite-result').innerText();
     if (!/valide/i.test(text) || !/Modus ponens/i.test(text)) throw new Error(text);
@@ -189,7 +189,7 @@ async function main() {
   await check('glossaire et ponts vers les jeux', async () => {
     const g = await page.locator('#glossaire').innerText();
     if (!/Modus ponens/.test(g) || !/Tautologie/.test(g)) throw new Error(g);
-    const hrefs = await page.locator('.bridge-list a').evaluateAll((as) => as.map((a) => a.href));
+    const hrefs = await page.locator('#lk-footer [data-lk-app]').evaluateAll((bs) => bs.map((b) => b.dataset.lkApp === 'lt' ? 'logic-theorist-camille' : b.dataset.lkApp === 'ap' ? 'atelier-preuves' : b.dataset.lkApp));
     if (!hrefs.some((h) => h.includes('logic-theorist-camille'))) throw new Error(String(hrefs));
     if (!hrefs.some((h) => h.includes('atelier-preuves'))) throw new Error(String(hrefs));
     await page.locator('#glossaire').scrollIntoViewIfNeeded();

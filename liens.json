@@ -1,0 +1,729 @@
+{
+ "version": "1.0",
+ "date": "2026-12-14",
+ "note": "Liens entre les 3 applis de Camille. Copie identique dans logic-lab-camille, atelier-preuves et logic-theorist-camille. Source : /workspace/liens-camille/links.json (15 fiches LA1-5, LL1-4, PL1-6 ; PL5 découpé en 8 liens théorème par théorème).",
+ "applis": {
+  "al": {
+   "nom": "Atelier Logique · Camille",
+   "court": "l’Atelier Logique",
+   "chemin": "/logic-lab-camille/",
+   "base": "https://passcool17.github.io/logic-lab-camille/",
+   "desc": "Vérifie un raisonnement avec une table de vérité."
+  },
+  "ap": {
+   "nom": "L’atelier des preuves",
+   "court": "l’Atelier des preuves",
+   "chemin": "/atelier-preuves/",
+   "base": "https://passcool17.github.io/atelier-preuves/",
+   "desc": "Prouve toi-même de petits théorèmes, dans un jardin zen."
+  },
+  "lt": {
+   "nom": "Logic Theorist · Camille",
+   "court": "Logic Theorist",
+   "chemin": "/logic-theorist-camille/",
+   "base": "https://passcool17.github.io/logic-theorist-camille/",
+   "desc": "L’histoire de la machine qui raisonne, en 1956."
+  }
+ },
+ "etiquettes": {
+  "fait_historique_etabli": "Fait historique établi",
+  "meme_contenu_logique": "Même contenu logique",
+  "rapprochement_pedagogique": "Rapprochement pédagogique"
+ },
+ "liens": [
+  {
+   "id": "LA1",
+   "etiquette": "meme_contenu_logique",
+   "a": {
+    "app": "al",
+    "cible": "glossaire/modus-ponens",
+    "ancres": [
+     "glossaire/modus-ponens",
+     "validite/modus-ponens"
+    ],
+    "court": "Modus ponens"
+   },
+   "b": {
+    "app": "ap",
+    "cible": "niveau/2",
+    "ancres": [
+     "niveau/2",
+     "aide/glossaire"
+    ],
+    "court": "Niveau 2 · Le détachement"
+   },
+   "raison": "C’est la même règle : « si P alors Q, et P est vrai, donc Q est vrai ». L’Atelier des preuves l’appelle « détachement » et s’en sert à l’envers : on part du but et on recule.",
+   "sources": [
+    {
+     "t": "Atelier Logique : glossaire « Modus ponens » et exemple « Modus ponens » (onglet Validité)"
+    },
+    {
+     "t": "L’atelier des preuves : niveau 2 « Le détachement » et glossaire « Détachement »"
+    }
+   ]
+  },
+  {
+   "id": "LA2",
+   "etiquette": "meme_contenu_logique",
+   "a": {
+    "app": "al",
+    "cible": "glossaire/syllogisme-hypothetique",
+    "ancres": [
+     "glossaire/syllogisme-hypothetique",
+     "validite/syll-hyp"
+    ],
+    "court": "Syllogisme hypothétique"
+   },
+   "b": {
+    "app": "ap",
+    "cible": "theoreme/2.06",
+    "court": "*2.06 · Le syllogisme"
+   },
+   "raison": "Même enchaînement : si P mène à Q, et Q mène à R, alors P mène à R. Le théorème *2.06 l’écrit (p → q) → ((q → r) → (p → r)).",
+   "sources": [
+    {
+     "t": "Atelier Logique : glossaire « Syllogisme hypothétique »"
+    },
+    {
+     "t": "L’atelier des preuves : théorème *2.06 « Le syllogisme »"
+    },
+    {
+     "t": "Metamath (set.mm), imim1 : le théorème *2.06 des Principia",
+     "url": "https://us.metamath.org/mpeuni/imim1.html"
+    }
+   ]
+  },
+  {
+   "id": "LA3",
+   "etiquette": "meme_contenu_logique",
+   "a": {
+    "app": "al",
+    "cible": "table/ou-non",
+    "ancres": [
+     "table/ou-non",
+     "lecons/toujours",
+     "cahier/e4"
+    ],
+    "court": "P ∨ ¬P, toujours vraie"
+   },
+   "b": {
+    "app": "ap",
+    "cible": "bonus/2.11",
+    "court": "*2.11 · Le tiers exclu (bonus)"
+   },
+   "raison": "Même formule : « P ou pas P », toujours vraie. L’Atelier Logique la montre comme une tautologie, l’Atelier des preuves la fait prouver sous le nom de tiers exclu.",
+   "prudence": "Le niveau bonus de l’Atelier des preuves s’ouvre quand le jardin a ses 12 plantes. Avant, le lien ouvre une fiche à lire, sans rien changer à ta partie.",
+   "sources": [
+    {
+     "t": "Atelier Logique : exemple P ∨ ¬P (onglet Table), leçon « Toujours, jamais, ou ça dépend » et exercice 4"
+    },
+    {
+     "t": "L’atelier des preuves : bonus *2.11 « Le tiers exclu » et glossaire « Tiers exclu »"
+    }
+   ]
+  },
+  {
+   "id": "LA4",
+   "etiquette": "rapprochement_pedagogique",
+   "a": {
+    "app": "al",
+    "cible": "lecons/fleche",
+    "court": "Leçon · La flèche"
+   },
+   "b": {
+    "app": "ap",
+    "cible": "theoreme/2.02",
+    "ancres": [
+     "theoreme/2.02",
+     "aide/glossaire"
+    ],
+    "court": "*2.02 · « si… alors » n’est pas « à cause de »"
+   },
+   "raison": "Les deux applis préviennent la même chose : « si… alors » ne veut pas dire que l’un cause l’autre.",
+   "sources": [
+    {
+     "t": "Atelier Logique : leçon « La flèche »"
+    },
+    {
+     "t": "L’atelier des preuves : explication du théorème *2.02 et « Le secret de la flèche »"
+    }
+   ]
+  },
+  {
+   "id": "LA5",
+   "etiquette": "rapprochement_pedagogique",
+   "a": {
+    "app": "al",
+    "cible": "lecons/validite-verite",
+    "ancres": [
+     "lecons/validite-verite",
+     "cahier/e10"
+    ],
+    "court": "Validité ≠ vérité"
+   },
+   "b": {
+    "app": "ap",
+    "cible": "tutoriel/1",
+    "court": "Tutoriel · C’est quoi, une preuve ?"
+   },
+   "raison": "Deux façons de vérifier un raisonnement, à comparer : l’Atelier Logique teste toutes les combinaisons de vrai et faux ; l’Atelier des preuves avance par petits pas sûrs, à partir des axiomes.",
+   "sources": [
+    {
+     "t": "Atelier Logique : leçon « Validité ≠ vérité » et exercice 10"
+    },
+    {
+     "t": "L’atelier des preuves : tutoriel, carte 1 « C’est quoi, une preuve ? »"
+    }
+   ]
+  },
+  {
+   "id": "LL1",
+   "etiquette": "fait_historique_etabli",
+   "a": {
+    "app": "al",
+    "cible": "accueil",
+    "court": "Inspiré de Logic Theorist (1955-56)"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch1/1",
+    "ancres": [
+     "ch1/1",
+     "accueil"
+    ],
+    "court": "Ch. 1 · Une machine qui raisonne"
+   },
+   "raison": "L’Atelier Logique est inspiré de Logic Theorist, le programme de Newell, Simon et Shaw (1955-56). Logic Theorist · Camille raconte l’histoire de ce programme et de ses trois auteurs.",
+   "sources": [
+    {
+     "t": "Atelier Logique : pied de page « Inspiré de Logic Theorist (Newell, Simon & Shaw, 1955–56) »"
+    },
+    {
+     "t": "Logic Theorist · Camille : chapitre 1, page 1"
+    },
+    {
+     "t": "Wikipédia (en anglais), « Logic Theorist »",
+     "url": "https://en.wikipedia.org/wiki/Logic_Theorist"
+    }
+   ]
+  },
+  {
+   "id": "LL2",
+   "etiquette": "meme_contenu_logique",
+   "a": {
+    "app": "al",
+    "cible": "glossaire/modus-ponens",
+    "ancres": [
+     "glossaire/modus-ponens",
+     "validite/modus-ponens"
+    ],
+    "court": "Modus ponens"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch3/detachment",
+    "court": "Ch. 3 · Modus ponens (détachement)"
+   },
+   "raison": "C’est la même règle : si tu as A, et « A ⊃ B », tu peux conclure B. Logic Theorist l’appelle aussi « détachement ».",
+   "sources": [
+    {
+     "t": "Atelier Logique : glossaire « Modus ponens »"
+    },
+    {
+     "t": "Logic Theorist · Camille : chapitre 3, tuile « Modus ponens »"
+    }
+   ]
+  },
+  {
+   "id": "LL3",
+   "etiquette": "meme_contenu_logique",
+   "a": {
+    "app": "al",
+    "cible": "glossaire/syllogisme-hypothetique",
+    "ancres": [
+     "glossaire/syllogisme-hypothetique",
+     "validite/syll-hyp"
+    ],
+    "court": "Syllogisme hypothétique"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch4/p206",
+    "ancres": [
+     "ch4/p206",
+     "ch3/chain"
+    ],
+    "court": "*2.06 · Autre syllogisme (et le Raccourci, ch. 3)"
+   },
+   "raison": "Même enchaînement de deux « si… alors ». Logic Theorist l’appelle « Raccourci » au chapitre 3 et le fait prouver comme théorème *2.06 au chapitre 4.",
+   "sources": [
+    {
+     "t": "Atelier Logique : glossaire « Syllogisme hypothétique »"
+    },
+    {
+     "t": "Logic Theorist · Camille : chapitre 3, tuile « Raccourci », et preuve *2.06"
+    }
+   ]
+  },
+  {
+   "id": "LL4",
+   "etiquette": "meme_contenu_logique",
+   "a": {
+    "app": "al",
+    "cible": "table/ou-non",
+    "ancres": [
+     "table/ou-non",
+     "lecons/toujours",
+     "cahier/e4"
+    ],
+    "court": "P ∨ ¬P, toujours vraie"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "libre/p211",
+    "court": "Atelier libre · *2.11 tiers exclu"
+   },
+   "raison": "Même formule : « p ou non p », toujours vraie.",
+   "prudence": "L’atelier libre est un bonus du chapitre 4 de Logic Theorist. S’il n’est pas encore ouvert, le lien ouvre une fiche à lire, sans rien changer à ta partie.",
+   "sources": [
+    {
+     "t": "Atelier Logique : exemple P ∨ ¬P (onglet Table) et leçon « Toujours, jamais, ou ça dépend »"
+    },
+    {
+     "t": "Logic Theorist · Camille : atelier libre, preuve *2.11"
+    }
+   ]
+  },
+  {
+   "id": "PL1",
+   "etiquette": "fait_historique_etabli",
+   "a": {
+    "app": "ap",
+    "cible": "credits",
+    "ancres": [
+     "credits",
+     "tutoriel/6",
+     "accueil"
+    ],
+    "court": "Crédits · Logic Theorist (1956), JOHNNIAC"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch1/1",
+    "ancres": [
+     "ch1/1",
+     "ch2"
+    ],
+    "court": "Ch. 1-2 · Newell, Simon, Shaw, JOHNNIAC"
+   },
+   "raison": "Les deux jeux racontent la même histoire : Logic Theorist, en 1956, par Allen Newell, J. C. Shaw et Herbert Simon, sur l’ordinateur JOHNNIAC.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : crédits et tutoriel, carte 6"
+    },
+    {
+     "t": "Logic Theorist · Camille : chapitres 1 et 2"
+    },
+    {
+     "t": "Wikipédia (en anglais), « Logic Theorist »",
+     "url": "https://en.wikipedia.org/wiki/Logic_Theorist"
+    }
+   ]
+  },
+  {
+   "id": "PL2",
+   "etiquette": "fait_historique_etabli",
+   "a": {
+    "app": "ap",
+    "cible": "tutoriel/6",
+    "court": "Tutoriel · 38 des 52 premiers théorèmes"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch5/1",
+    "court": "Ch. 5 · 38 sur 52"
+   },
+   "raison": "Les deux jeux disent que Logic Theorist a prouvé 38 des 52 premiers théorèmes du chapitre 2 des Principia.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : tutoriel, carte 6"
+    },
+    {
+     "t": "Logic Theorist · Camille : chapitre 5, page 1"
+    },
+    {
+     "t": "Wikipédia (en anglais), « Logic Theorist »",
+     "url": "https://en.wikipedia.org/wiki/Logic_Theorist"
+    }
+   ]
+  },
+  {
+   "id": "PL3",
+   "etiquette": "fait_historique_etabli",
+   "a": {
+    "app": "ap",
+    "cible": "credits",
+    "ancres": [
+     "credits",
+     "aide/glossaire"
+    ],
+    "court": "Principia Mathematica, Whitehead et Russell (1910)"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch1/2",
+    "court": "Ch. 1 · Les Principia de Whitehead et Russell"
+   },
+   "raison": "Les deux jeux prennent leurs théorèmes dans le même livre : les Principia Mathematica d’Alfred North Whitehead et Bertrand Russell.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : crédits et glossaire « Principia »"
+    },
+    {
+     "t": "Logic Theorist · Camille : chapitre 1, page 2"
+    },
+    {
+     "t": "Wikipédia (en anglais), « Principia Mathematica »",
+     "url": "https://en.wikipedia.org/wiki/Principia_Mathematica"
+    }
+   ]
+  },
+  {
+   "id": "PL4",
+   "etiquette": "meme_contenu_logique",
+   "a": {
+    "app": "ap",
+    "cible": "aide/axiomes",
+    "court": "Les 5 axiomes *1.2 à *1.6"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch4",
+    "court": "Axiomes A1-A5 (*1.2 à *1.6)"
+   },
+   "raison": "Ce sont les mêmes 5 axiomes des Principia, *1.2 à *1.6 : Tautologie, Addition, Permutation, Association, Sommation. Les deux jeux partent de là.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : les 5 axiomes (outils de départ)"
+    },
+    {
+     "t": "Logic Theorist · Camille : axiomes A1 à A5 du chapitre 4"
+    },
+    {
+     "t": "Wikipédia (en anglais), « Principia Mathematica »",
+     "url": "https://en.wikipedia.org/wiki/Principia_Mathematica"
+    }
+   ]
+  },
+  {
+   "id": "PL6",
+   "etiquette": "meme_contenu_logique",
+   "a": {
+    "app": "ap",
+    "cible": "aide/glossaire",
+    "ancres": [
+     "aide/glossaire",
+     "niveau/1",
+     "niveau/2",
+     "niveau/3"
+    ],
+    "court": "Substitution, détachement, chaînage, heuristique"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch3",
+    "court": "Ch. 3 · Les règles du jeu"
+   },
+   "raison": "Les deux jeux utilisent les méthodes du vrai Logic Theorist : la substitution, le détachement, le chaînage, et des « heuristiques » (des astuces pour chercher plus vite).",
+   "prudence": "Une différence : dans Logic Theorist · Camille, on avance des axiomes vers le but ; dans l’Atelier des preuves, on part du but et on recule. Le vrai Logic Theorist savait faire les deux.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : les 4 méthodes et le glossaire « Heuristique »"
+    },
+    {
+     "t": "Logic Theorist · Camille : chapitre 3 « Les règles du jeu »"
+    },
+    {
+     "t": "Wikipédia (en anglais), « Logic Theorist »",
+     "url": "https://en.wikipedia.org/wiki/Logic_Theorist"
+    }
+   ]
+  },
+  {
+   "id": "PL5",
+   "etiquette": "meme_contenu_logique",
+   "placement": "constellation",
+   "a": {
+    "app": "ap",
+    "cible": "jardin",
+    "court": "Les 8 théorèmes communs"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch4",
+    "court": "Chapitre 4 · Prouve comme LT"
+   },
+   "raison": "8 théorèmes ont le même numéro et la même formule dans les deux jeux : *2.01, *2.02, *2.03, *2.06, *2.07, *2.08, *2.2 et *2.11. Chaque théorème a son lien sur sa propre fiche.",
+   "prudence": "Dans Logic Theorist · Camille, *2.01 et *2.06 sont des versions accessibles : même énoncé, mais le chemin de preuve peut être différent.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : les théorèmes du jardin et du bonus"
+    },
+    {
+     "t": "Logic Theorist · Camille : preuves du chapitre 4 et de l’atelier libre"
+    },
+    {
+     "t": "Metamath (set.mm) : pm2.07, ax-1, pm2.01, con2, imim1, id, orc, exmid",
+     "url": "https://us.metamath.org/mpeuni/mmtheorems.html"
+    }
+   ]
+  },
+  {
+   "id": "PL5-2.07",
+   "parent": "PL5",
+   "etiquette": "meme_contenu_logique",
+   "placement": "theoreme",
+   "a": {
+    "app": "ap",
+    "cible": "theoreme/2.07",
+    "court": "*2.07 · Le double"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "libre/p207",
+    "court": "*2.07 · p ⊃ (p ∨ p)"
+   },
+   "raison": "C’est le même théorème des Principia, avec le même numéro *2.07 et la même formule : p → (p ou p). Seule l’écriture change : « ou » et « non » d’un côté, ∨ et ¬ de l’autre, et → ou ⊃ pour la flèche.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : théorème *2.07 « Le double »"
+    },
+    {
+     "t": "Logic Theorist · Camille : preuve *2.07"
+    },
+    {
+     "t": "Metamath (set.mm), pm2.07 : le théorème *2.07 des Principia",
+     "url": "https://us.metamath.org/mpeuni/pm2.07.html"
+    }
+   ]
+  },
+  {
+   "id": "PL5-2.02",
+   "parent": "PL5",
+   "etiquette": "meme_contenu_logique",
+   "placement": "theoreme",
+   "a": {
+    "app": "ap",
+    "cible": "theoreme/2.02",
+    "court": "*2.02 · Le vrai reste vrai"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch4/p202",
+    "court": "*2.02 · q ⊃ (p ⊃ q)"
+   },
+   "raison": "C’est le même théorème des Principia, avec le même numéro *2.02 et la même formule : q → (p → q). Seule l’écriture change : « ou » et « non » d’un côté, ∨ et ¬ de l’autre, et → ou ⊃ pour la flèche.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : théorème *2.02 « Le vrai reste vrai »"
+    },
+    {
+     "t": "Logic Theorist · Camille : preuve *2.02"
+    },
+    {
+     "t": "Metamath (set.mm), ax-1 : le théorème *2.02 des Principia",
+     "url": "https://us.metamath.org/mpeuni/ax-1.html"
+    }
+   ]
+  },
+  {
+   "id": "PL5-2.01",
+   "parent": "PL5",
+   "etiquette": "meme_contenu_logique",
+   "placement": "theoreme",
+   "a": {
+    "app": "ap",
+    "cible": "theoreme/2.01",
+    "court": "*2.01 · L’absurde"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch4/p201",
+    "court": "*2.01 · (p ⊃ ¬p) ⊃ ¬p"
+   },
+   "raison": "C’est le même théorème des Principia, avec le même numéro *2.01 et la même formule : (p → non p) → non p. Seule l’écriture change : « ou » et « non » d’un côté, ∨ et ¬ de l’autre, et → ou ⊃ pour la flèche.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : théorème *2.01 « L’absurde »"
+    },
+    {
+     "t": "Logic Theorist · Camille : preuve *2.01"
+    },
+    {
+     "t": "Metamath (set.mm), pm2.01 : le théorème *2.01 des Principia",
+     "url": "https://us.metamath.org/mpeuni/pm2.01.html"
+    }
+   ],
+   "prudence": "Dans Logic Theorist · Camille, cette preuve est une version accessible : même énoncé, mais le chemin de preuve peut être différent."
+  },
+  {
+   "id": "PL5-2.03",
+   "parent": "PL5",
+   "etiquette": "meme_contenu_logique",
+   "placement": "theoreme",
+   "a": {
+    "app": "ap",
+    "cible": "theoreme/2.03",
+    "court": "*2.03 · Le miroir"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "libre/p203",
+    "court": "*2.03 · (p ⊃ ¬q) ⊃ (q ⊃ ¬p)"
+   },
+   "raison": "C’est le même théorème des Principia, avec le même numéro *2.03 et la même formule : (p → non q) → (q → non p). Seule l’écriture change : « ou » et « non » d’un côté, ∨ et ¬ de l’autre, et → ou ⊃ pour la flèche.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : théorème *2.03 « Le miroir »"
+    },
+    {
+     "t": "Logic Theorist · Camille : preuve *2.03"
+    },
+    {
+     "t": "Metamath (set.mm), con2 : le théorème *2.03 des Principia",
+     "url": "https://us.metamath.org/mpeuni/con2.html"
+    }
+   ]
+  },
+  {
+   "id": "PL5-2.06",
+   "parent": "PL5",
+   "etiquette": "meme_contenu_logique",
+   "placement": "theoreme",
+   "a": {
+    "app": "ap",
+    "cible": "theoreme/2.06",
+    "court": "*2.06 · Le syllogisme"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch4/p206",
+    "court": "*2.06 · Autre syllogisme"
+   },
+   "raison": "C’est le même théorème des Principia, avec le même numéro *2.06 et la même formule : (p → q) → ((q → r) → (p → r)). Seule l’écriture change : « ou » et « non » d’un côté, ∨ et ¬ de l’autre, et → ou ⊃ pour la flèche.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : théorème *2.06 « Le syllogisme »"
+    },
+    {
+     "t": "Logic Theorist · Camille : preuve *2.06"
+    },
+    {
+     "t": "Metamath (set.mm), imim1 : le théorème *2.06 des Principia",
+     "url": "https://us.metamath.org/mpeuni/imim1.html"
+    }
+   ],
+   "prudence": "Dans Logic Theorist · Camille, cette preuve est une version accessible : même énoncé, mais le chemin de preuve peut être différent."
+  },
+  {
+   "id": "PL5-2.08",
+   "parent": "PL5",
+   "etiquette": "meme_contenu_logique",
+   "placement": "theoreme",
+   "a": {
+    "app": "ap",
+    "cible": "theoreme/2.08",
+    "court": "*2.08 · L’identité"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "ch4/p208",
+    "court": "*2.08 · p ⊃ p (identité)"
+   },
+   "raison": "C’est le même théorème des Principia, avec le même numéro *2.08 et la même formule : p → p. Seule l’écriture change : « ou » et « non » d’un côté, ∨ et ¬ de l’autre, et → ou ⊃ pour la flèche.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : théorème *2.08 « L’identité »"
+    },
+    {
+     "t": "Logic Theorist · Camille : preuve *2.08"
+    },
+    {
+     "t": "Metamath (set.mm), id : le théorème *2.08 des Principia",
+     "url": "https://us.metamath.org/mpeuni/id.html"
+    }
+   ]
+  },
+  {
+   "id": "PL5-2.2",
+   "parent": "PL5",
+   "etiquette": "meme_contenu_logique",
+   "placement": "theoreme",
+   "a": {
+    "app": "ap",
+    "cible": "theoreme/2.2",
+    "court": "*2.2 · L’ajout"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "libre/p22",
+    "court": "*2.2 · p ⊃ (p ∨ q)"
+   },
+   "raison": "C’est le même théorème des Principia, avec le même numéro *2.2 et la même formule : p → (p ou q). Seule l’écriture change : « ou » et « non » d’un côté, ∨ et ¬ de l’autre, et → ou ⊃ pour la flèche.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : théorème *2.2 « L’ajout »"
+    },
+    {
+     "t": "Logic Theorist · Camille : preuve *2.2"
+    },
+    {
+     "t": "Metamath (set.mm), orc : le théorème *2.2 des Principia",
+     "url": "https://us.metamath.org/mpeuni/orc.html"
+    }
+   ]
+  },
+  {
+   "id": "PL5-2.11",
+   "parent": "PL5",
+   "etiquette": "meme_contenu_logique",
+   "placement": "theoreme",
+   "a": {
+    "app": "ap",
+    "cible": "bonus/2.11",
+    "court": "*2.11 · Le tiers exclu"
+   },
+   "b": {
+    "app": "lt",
+    "cible": "libre/p211",
+    "court": "*2.11 · p ∨ ¬p (tiers exclu)"
+   },
+   "raison": "C’est le même théorème des Principia, avec le même numéro *2.11 et la même formule : p ou non p. Seule l’écriture change : « ou » et « non » d’un côté, ∨ et ¬ de l’autre, et → ou ⊃ pour la flèche.",
+   "sources": [
+    {
+     "t": "L’atelier des preuves : théorème *2.11 « Le tiers exclu »"
+    },
+    {
+     "t": "Logic Theorist · Camille : preuve *2.11"
+    },
+    {
+     "t": "Metamath (set.mm), exmid : le théorème *2.11 des Principia",
+     "url": "https://us.metamath.org/mpeuni/exmid.html"
+    }
+   ]
+  }
+ ],
+ "ecartes": [
+  "AL (P → Q) ↔ (¬Q → ¬P) ↔ *2.03 : formes voisines, pas la même formule",
+  "AL modus tollens ↔ *2.03 : théorème de transposition, pas la règle ; modus tollens absent des jeux",
+  "AL syllogisme disjonctif ↔ AP *2.8 : forme généralisée, non nommée ainsi",
+  "AL sophismes ↔ AP/LT : aucun équivalent",
+  "AL Analyser une affirmation ↔ AP/LT : aucun contenu commun",
+  "LT défi inspiré de *2.85 ↔ AP : absent d’AP, et pas le vrai *2.85",
+  "LT Dartmouth, fiches 3 × 5, *54·43 ↔ autres : seulement dans LT",
+  "AP *2.12, *2.13, *2.14 ↔ autres : seulement dans AP",
+  "LT *2.05, *2.21, *2.04 ↔ AP : seulement dans LT",
+  "AP *2.3, *2.31, *2.32, *2.36 ↔ LT : seulement dans AP",
+  "« Camille », jardin zen, JOHNNIAC illustré : pas un fait commun"
+ ]
+}

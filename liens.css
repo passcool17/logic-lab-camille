@@ -1,0 +1,72 @@
+/* Liens entre les 3 applis de Camille : feuille commune (copie identique dans les 3 dépôts).
+   Chaque appli définit ses couleurs avec --lk-bg, --lk-fg, --lk-muted, --lk-line, --lk-card, --lk-accent, --lk-hist, --lk-logic, --lk-peda. */
+.lk-sec { margin: 14px 0 6px; padding: 12px; border: 1px solid var(--lk-line, #ccc); border-radius: 14px; background: var(--lk-card, transparent); }
+.lk-h { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-weight: 600; font-size: .95rem; color: var(--lk-fg, inherit); }
+.lk-h svg { color: var(--lk-accent, currentColor); flex: none; }
+.lk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lk-chip { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 10px; border: 1px solid var(--lk-line, #ccc); border-radius: 12px; background: var(--lk-bg, #fff); color: var(--lk-fg, inherit); font: inherit; text-align: left; cursor: pointer; transition: transform .25s cubic-bezier(.22,1.4,.36,1), border-color .2s; -webkit-tap-highlight-color: transparent; }
+.lk-chip:active { transform: scale(.98); }
+.lk-chip:focus-visible, .lk-go:focus-visible, .lk-back:focus-visible, .lk-retour a:focus-visible, .lk-retour button:focus-visible, .lk-close:focus-visible { outline: 2px solid var(--lk-accent, currentColor); outline-offset: 2px; }
+.lk-ico { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--lk-line, #ccc); color: var(--lk-accent, currentColor); background: var(--lk-card, transparent); }
+.lk-eyebrow .lk-ico, .lk-retour .lk-ico { width: 28px; height: 28px; }
+.lk-txt { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.lk-app { font-size: .78rem; letter-spacing: .02em; color: var(--lk-muted, inherit); }
+.lk-t { font-size: .95rem; line-height: 1.3; overflow-wrap: anywhere; }
+.lk-badge { flex: none; max-width: 38%; padding: 3px 8px; border-radius: 99px; font-size: .72rem; font-weight: 600; line-height: 1.2; text-align: center; border: 1px solid currentColor; }
+.lk-fait_historique_etabli { color: var(--lk-hist, #8a4b12); }
+.lk-meme_contenu_logique { color: var(--lk-logic, #2f6b3a); }
+.lk-rapprochement_pedagogique { color: var(--lk-peda, #3c5a8a); border-style: dashed; }
+.lk-n { font-size: .78rem; color: var(--lk-muted, inherit); }
+.lk-off { display: flex; gap: 8px; margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--lk-line, #ccc); background: var(--lk-card, transparent); font-size: .9rem; line-height: 1.45; }
+.lk-off[hidden] { display: none; } .lk-off svg { flex: none; margin-top: 2px; }
+.lk-retour .lk-off { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: var(--lk-bg, #fff); }
+.lk-hl { animation: lk-pulse 2.2s ease-out; border-radius: 10px; }
+@keyframes lk-pulse { 0%, 30% { box-shadow: 0 0 0 4px var(--lk-accent, #c90); background-color: color-mix(in oklab, var(--lk-accent, #c90) 16%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+/* Tiroir du bas */
+dialog.lk-sheet { padding: 0; border: 1px solid var(--lk-line, #ccc); color: var(--lk-fg, #111); background: var(--lk-bg, #fff); width: 100%; max-width: 560px; max-height: 86dvh; margin: auto auto 0; border-radius: 20px 20px 0 0; display: none; flex-direction: column; box-shadow: 0 -10px 30px rgb(0 0 0 / .3); transition: transform .32s cubic-bezier(.22,1,.36,1); overscroll-behavior: contain; }
+dialog.lk-sheet[open] { display: flex; animation: lk-up .46s cubic-bezier(.22,1.25,.36,1); }
+dialog.lk-sheet::backdrop { background: rgb(10 8 6 / .55); }
+dialog.lk-sheet.lk-drag { transition: none; } dialog.lk-sheet.lk-leaving { transition: transform .22s ease-in; }
+@keyframes lk-up { from { transform: translateY(100%); } }
+.lk-top { display: flex; align-items: center; justify-content: center; position: relative; min-height: 44px; touch-action: none; cursor: grab; flex: none; }
+.lk-grip { width: 44px; height: 5px; border-radius: 99px; background: var(--lk-line, #ccc); }
+.lk-close { position: absolute; right: 6px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.lk-body { overflow-y: auto; padding: 0 18px calc(20px + env(safe-area-inset-bottom)); touch-action: pan-y; overscroll-behavior: contain; }
+.lk-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: .85rem; color: var(--lk-muted, inherit); }
+.lk-title { margin: 0 0 8px; font-size: 1.3rem; line-height: 1.25; }
+.lk-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: .85rem; color: var(--lk-muted, inherit); }
+.lk-meta .lk-badge { max-width: none; }
+.lk-h3 { margin: 14px 0 6px; font-size: 1rem; }
+.lk-why { margin: 0; line-height: 1.55; }
+.lk-care { display: flex; gap: 8px; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--lk-card, transparent); border: 1px solid var(--lk-line, #ccc); font-size: .9rem; line-height: 1.45; }
+.lk-care svg { flex: none; margin-top: 2px; color: var(--lk-accent, currentColor); }
+.lk-src { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .9rem; line-height: 1.4; }
+.lk-src li { display: flex; gap: 8px; } .lk-src svg { flex: none; margin-top: 2px; color: var(--lk-muted, currentColor); }
+.lk-src a { color: var(--lk-accent-ink, var(--lk-accent, inherit)); overflow-wrap: anywhere; }
+.lk-go { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; margin: 18px 0 4px; padding: 10px 16px; border-radius: 999px; background: var(--lk-accent-bg, var(--lk-accent, #333)); color: var(--lk-on-accent, #fff); font-weight: 600; text-decoration: none; text-align: center; }
+.lk-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0 0 6px; padding: 0 10px 0 4px; border: 0; background: transparent; color: var(--lk-accent-ink, inherit); font: inherit; cursor: pointer; }
+/* Pastille de retour */
+.lk-retour { position: fixed; left: 50%; translate: -50% 0; z-index: 4; display: flex; align-items: center; max-width: calc(100vw - 24px); border: 1px solid var(--lk-line, #ccc); border-radius: 999px; background: var(--lk-bg, #fff); color: var(--lk-fg, #111); box-shadow: 0 6px 20px rgb(0 0 0 / .22); animation: lk-drop .4s cubic-bezier(.22,1.3,.36,1); }
+@keyframes lk-drop { from { opacity: 0; transform: translateY(-12px); } }
+.lk-retour-a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px 0 12px; color: inherit; text-decoration: none; font-weight: 600; font-size: .9rem; min-width: 0; }
+.lk-retour-a > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lk-retour-x { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-left: 1px solid var(--lk-line, #ccc); border-radius: 0 999px 999px 0; background: transparent; color: inherit; cursor: pointer; }
+.lk-retour.lk-retour-in { position: static; translate: none; width: fit-content; margin: 0 0 12px; box-shadow: none; animation: none; }
+.lk-retour-space { flex: none; }
+/* Constellation */
+.lk-const { margin: 24px 0 8px; padding: 16px; border: 1px solid var(--lk-line, #ccc); border-radius: 16px; background: var(--lk-card, transparent); }
+.lk-const-h { margin: 0 0 4px; font-size: 1.15rem; }
+.lk-const-p { margin: 0 0 8px; font-size: .9rem; color: var(--lk-muted, inherit); }
+.lk-const-svg { display: block; width: min(220px, 70%); margin: 4px auto 10px; overflow: visible; }
+.lk-edge { fill: none; stroke: var(--lk-accent, currentColor); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.lk-edge-far { opacity: .55; }
+.lk-node circle { fill: var(--lk-bg, #fff); stroke: var(--lk-line, #ccc); stroke-width: 1.2; }
+.lk-node g { color: var(--lk-muted, currentColor); }
+.lk-here circle { stroke: var(--lk-accent, currentColor); stroke-width: 2; } .lk-here g { color: var(--lk-accent, currentColor); }
+.lk-const-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lk-const-here { display: flex; align-items: center; gap: 8px; padding: 4px 2px; font-size: .9rem; color: var(--lk-muted, inherit); }
+.lk-const-here svg { color: var(--lk-accent, currentColor); }
+.lk-node-b > svg { flex: none; color: var(--lk-accent, currentColor); }
+@media (prefers-reduced-motion: reduce) { dialog.lk-sheet, dialog.lk-sheet[open], .lk-retour, .lk-hl, .lk-chip { animation: none !important; transition: none !important; } }
+.lk-fiche-status { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--lk-line, #ccc); font-size: .85rem; font-weight: 600; }
+.lk-fiche-status svg { flex: none; }

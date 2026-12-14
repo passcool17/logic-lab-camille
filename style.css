@@ -418,3 +418,14 @@ table.truth td.fill-cell { padding: 4px; }
 .exo-option.picked { outline: 2px solid var(--sage); }
 .exo-option.right { background: #f1f8f2; border-color: var(--ok); }
 .exo-option.wrong { background: #fbf1ef; border-color: var(--bad); }
+
+/* Liens avec les autres applis (liens.css) : couleurs de l’Atelier Logique (ll-v4). */
+:root {
+  --lk-bg: var(--card); --lk-fg: var(--ink); --lk-muted: var(--ink-soft);
+  --lk-line: color-mix(in srgb, var(--sage) 38%, white); --lk-card: color-mix(in srgb, var(--sage-soft) 40%, var(--card));
+  --lk-accent: var(--sage-deep); --lk-accent-bg: var(--sage-deep); --lk-on-accent: #fff;
+  --lk-hist: #8a4b12; --lk-logic: #2f6b3a; --lk-peda: #3c5a8a;
+}
+#glossary-list dd .lk-sec { margin: 8px 0 4px; }
+.lk-footer .lk-sec { margin: 0 0 12px; background: var(--card); }
+.lk-footer .lk-const { background: var(--card); margin-top: 0; }

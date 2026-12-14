@@ -9,7 +9,8 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./favicon.svg">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./style.css?v=ll-v3">
+  <link rel="stylesheet" href="./style.css?v=ll-v4">
+  <link rel="stylesheet" href="./liens.css?v=ll-v4">
 </head>
 <body>
   <div id="app">
@@ -58,6 +59,7 @@
         <div id="sym-validite" class="sym-bar" aria-label="Symboles"></div>
         <button type="button" class="btn" id="btn-validite">Vérifier</button>
         <div id="validite-result" class="result" hidden></div>
+        <div id="lk-validite"></div>
       </div>
       <div class="card phrase-card">
         <h3>Phrase → formule</h3>
@@ -88,6 +90,7 @@
           <button type="button" class="btn secondary" id="btn-table-fill">Je la remplis</button>
         </div>
         <div id="table-result" class="result" hidden></div>
+        <div id="lk-table"></div>
       </div>
       <div class="card phrase-card">
         <h3>Phrase → formule</h3>
@@ -135,19 +138,12 @@
       <dl id="glossary-list"></dl>
     </section>
 
-    <section class="card bridges">
-      <h2>Pour t’entraîner</h2>
-      <p class="lede-sm">Deux jeux calmes, faits aussi pour Camille.</p>
-      <ul class="bridge-list">
-        <li><a href="https://passcool17.github.io/logic-theorist-camille/">Logic Theorist</a> — l’histoire de la machine qui raisonne, en 1956.</li>
-        <li><a href="https://passcool17.github.io/atelier-preuves/">L’atelier des preuves</a> — prouve toi-même de petits théorèmes, dans un jardin zen.</li>
-      </ul>
-    </section>
+    <div id="lk-footer" class="lk-footer"></div>
 
-    <footer class="foot">
+    <footer class="foot" id="accueil-foot">
       <p>Inspiré de Logic Theorist (Newell, Simon &amp; Shaw, 1955–56). Pas de connexion : tout reste ici.</p>
     </footer>
   </div>
-  <script type="module" src="./js/app.js?v=ll-v3"></script>
+  <script type="module" src="./js/app.js?v=ll-v4"></script>
 </body>
 </html>

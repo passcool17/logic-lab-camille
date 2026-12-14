@@ -5,7 +5,7 @@ import {
   phraseToFormula,
   GLOSSARY,
   KIND_GLOSS,
-} from './logic.js?v=ll-v3';
+} from './logic.js?v=ll-v4';
 import {
   LESSONS,
   EXERCISES,
@@ -13,7 +13,8 @@ import {
   saveProgress,
   gradeExercise,
   exerciseStats,
-} from './learn.js?v=ll-v3';
+} from './learn.js?v=ll-v4';
+import { initLiens, section, constellation, parseHash, highlight, noteRetour } from './liens.js?v=ll-v4';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -107,7 +108,7 @@ function formBlock(form) {
   return html;
 }
 
-function setTab(id) {
+function setTab(id, keepHash = false) {
   $$('.tab').forEach((btn) => {
     const on = btn.dataset.tab === id;
     btn.classList.toggle('active', on);
@@ -116,7 +117,7 @@ function setTab(id) {
   $$('.panel').forEach((panel) => {
     panel.hidden = panel.id !== `panel-${id}`;
   });
-  location.hash = id;
+  if (!keepHash) location.hash = id;
 }
 
 function initTabs() {
@@ -124,6 +125,7 @@ function initTabs() {
     btn.addEventListener('click', () => setTab(btn.dataset.tab));
   });
   const hash = (location.hash || '#validite').slice(1);
+  if (hash.startsWith('/')) { setTab('validite', true); return; } // lien profond : route() s’en occupe
   const ok = ['validite', 'table', 'analyser', 'lecons'].includes(hash) ? hash : 'validite';
   setTab(ok);
 }
@@ -144,7 +146,7 @@ function initGlossary() {
   const dl = $('#glossary-list');
   if (!dl) return;
   dl.innerHTML = GLOSSARY.map((g) => (
-    `<dt>${escapeHtml(g.term)}</dt><dd>${escapeHtml(g.gloss)}</dd>`
+    `<dt id="g-${escapeHtml(g.id)}">${escapeHtml(g.term)}</dt><dd>${escapeHtml(g.gloss)}${section('glossaire/' + g.id)}</dd>`
   )).join('');
 }
 
@@ -245,15 +247,17 @@ function initValidite() {
   }
 
   $('#examples').innerHTML = '';
-  for (const ex of Object.values(EXAMPLES)) {
+  for (const [id, ex] of Object.entries(EXAMPLES)) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'chip';
     b.textContent = ex.label;
+    b.dataset.ex = id;
     b.addEventListener('click', () => {
       premises.value = ex.premises;
       conclusion.value = ex.conclusion;
       runValidite();
+      toolLinks('validite', id);
     });
     $('#examples').appendChild(b);
   }
@@ -446,10 +450,10 @@ function initTable() {
   }
 
   const examples = [
-    { label: 'P → Q', value: 'P → Q' },
-    { label: 'P ∧ ¬P', value: 'P ∧ ¬P' },
-    { label: 'P ∨ ¬P', value: 'P ∨ ¬P' },
-    { label: '(P → Q) ↔ (¬Q → ¬P)', value: '(P → Q) ↔ (¬Q → ¬P)' },
+    { id: 'si-alors', label: 'P → Q', value: 'P → Q' },
+    { id: 'et-non', label: 'P ∧ ¬P', value: 'P ∧ ¬P' },
+    { id: 'ou-non', label: 'P ∨ ¬P', value: 'P ∨ ¬P' },
+    { id: 'equivalence', label: '(P → Q) ↔ (¬Q → ¬P)', value: '(P → Q) ↔ (¬Q → ¬P)' },
   ];
   $('#table-examples').innerHTML = '';
   for (const ex of examples) {
@@ -457,9 +461,11 @@ function initTable() {
     b.type = 'button';
     b.className = 'chip';
     b.textContent = ex.label;
+    b.dataset.ex = ex.id;
     b.addEventListener('click', () => {
       input.value = ex.value;
       runTable(false);
+      toolLinks('table', ex.id);
     });
     $('#table-examples').appendChild(b);
   }
@@ -660,6 +666,7 @@ function initLearn() {
       <div class="lesson-dots">${dots}</div>
       <div class="lesson-body">${body}</div>
       <p class="lesson-example"><code>${escapeHtml(lesson.example)}</code></p>
+      ${section('lecons/' + lesson.id)}
       <div class="lesson-nav">
         <button type="button" class="btn" id="btn-essaie">Essaie dans l’outil</button>
         ${lessonIndex < LESSONS.length - 1
@@ -735,6 +742,7 @@ function initLearn() {
       <div class="exo-actions">
         <button type="button" class="btn secondary" id="btn-exo-next">${nextLabel}</button>
       </div>
+      ${section('cahier/' + ex.id)}
     `;
     $$('.exo-list .chip', cahierView).forEach((c) => {
       c.addEventListener('click', () => {
@@ -771,16 +779,108 @@ function initLearn() {
   }
 
   renderLessons();
+
+  // Liens profonds : ouvrir une leçon ou un exercice précis.
+  function setMode(mode) {
+    $$('.learn-mode').forEach((b) => {
+      const on = b.dataset.mode === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    leconsView.hidden = mode !== 'lecons';
+    cahierView.hidden = mode !== 'cahier';
+  }
+  return {
+    openLesson(id) {
+      const i = LESSONS.findIndex((l) => l.id === id);
+      if (i < 0) return null;
+      setMode('lecons');
+      lessonIndex = i;
+      renderLessons();
+      return leconsView;
+    },
+    openExercise(id) {
+      const i = EXERCISES.findIndex((e) => e.id === id);
+      if (i < 0) return null;
+      setMode('cahier');
+      exoIndex = i;
+      renderCahier();
+      return cahierView;
+    },
+  };
+}
+
+/* ---------- liens avec les 2 autres applis de Camille ---------- */
+
+function toolLinks(tab, id) {
+  const box = $('#lk-' + tab);
+  if (box) box.innerHTML = id ? section(tab + '/' + id) : '';
+}
+
+let learn = null;
+// #/<vue>/<élément>[?de=<appli>&retour=<élément>] ; les anciens #validite, #table… marchent encore.
+function route() {
+  const h = location.hash;
+  if (!h.startsWith('#/')) {
+    const t = h.slice(1);
+    if (['validite', 'table', 'analyser', 'lecons'].includes(t)) setTab(t);
+    return;
+  }
+  noteRetour();
+  const [view, id] = parseHash().parts;
+  let target = null;
+  if (view === 'glossaire') {
+    target = document.getElementById('g-' + id);
+  } else if (view === 'validite' && EXAMPLES[id]) {
+    setTab('validite', true);
+    $('#examples [data-ex="' + id + '"]')?.click();
+    target = $('#panel-validite .card');
+  } else if (view === 'table') {
+    setTab('table', true);
+    const chip = $('#table-examples [data-ex="' + id + '"]');
+    chip?.click();
+    target = chip ? $('#panel-table .card') : null;
+  } else if (view === 'lecons' && learn) {
+    setTab('lecons', true);
+    target = learn.openLesson(id);
+  } else if (view === 'cahier' && learn) {
+    setTab('lecons', true);
+    target = learn.openExercise(id);
+  } else if (view === 'accueil') {
+    target = $('#accueil-foot');
+  } else if (['validite', 'table', 'analyser', 'lecons'].includes(view)) {
+    setTab(view, true);
+  }
+  if (target) requestAnimationFrame(() => highlight(target));
+}
+
+function initLinks() {
+  $('#lk-footer').innerHTML = section('accueil') + constellation('accueil');
+  addEventListener('hashchange', route);
+  route();
 }
 
 function registerSW() {
   if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
+  // Mise à jour : quand la nouvelle version prend la main juste après l’ouverture, on recharge une fois
+  // (sinon le premier affichage peut rester sur l’ancienne version).
+  const t0 = performance.now();
+  if (navigator.serviceWorker.controller) {
+    let done = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (done || performance.now() - t0 > 15000) return;
+      done = true;
+      location.reload();
+    });
+  }
+  // app.js peut finir de s’exécuter après l’événement load (liens.js attend liens.json) : enregistrer tout de suite si la page est déjà chargée.
+  const reg = () => navigator.serviceWorker.register('./sw.js').catch(() => {});
+  if (document.readyState === 'complete') reg();
+  else window.addEventListener('load', reg);
 }
 
 function main() {
+  initLiens({ app: 'al', header: '.topbar' }); // avant le glossaire et les leçons, qui affichent des liens
   initIntro();
   initTabs();
   initGlossary();
@@ -788,7 +888,8 @@ function main() {
   initTable();
   initAnalyser();
   fillPhraseExamples();
-  initLearn();
+  learn = initLearn();
+  initLinks();
   registerSW();
 }
 
