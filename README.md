@@ -24,7 +24,7 @@ npm test
 npm run test:ui
 ```
 
-Version actuelle : ll-v6 (?v= de index.html ; cache du service worker logic-lab-v6).
+Version actuelle : ll-v7 (?v= de index.html ; cache du service worker logic-lab-v7).
 
 ## Live
 
@@ -53,3 +53,4 @@ Le bloc « Pour t’entraîner » est remplacé par ce pied de page commun. Un l
 - À l'arrivée d'un lien, l'élément visé est placé sous la barre du haut et la bande de retour d'après leur hauteur réelle (mesurée), puis revérifié à 0,45 s, 1 s et 1,8 s si la page bouge encore (sauf si l'utilisateur a déjà fait défiler).
 - Service worker : il n'efface que ses propres anciens caches. Les très vieux service workers (avant les liens) effacent encore les caches des autres applis du site tant qu'ils ne sont pas remplacés ; la nouvelle version les remplace à la première visite (voir tests/old-sw.mjs).
 - Une leçon ouverte par un lien d'une autre appli ne compte plus comme vue (la progression logic-lab-learn-v3 ne change pas) ; la navigation normale marque les leçons comme avant.
+- ll-v7 : l'arrivée sur l'accueil (lien LL1) vise le début du bloc des liens, pas la dernière ligne de la page : en paysage, « Tu es ici » n'est plus coupé par la bande.

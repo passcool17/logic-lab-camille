@@ -5,7 +5,7 @@ import { execSync } from 'node:child_process';
 const ROOT = 'http://127.0.0.1:38793/';
 // AP n'enregistre son SW qu'en https : pas testable ici (vérifié en ligne seulement).
 const APPS = { al: 'logic-lab-camille/', lt: 'logic-theorist-camille/' };
-const NEW = { al: 'logic-lab-v6', ap: 'atelier-v8', lt: 'lt-camille-v13' };
+const NEW = { al: 'logic-lab-v7', ap: 'atelier-v8', lt: 'lt-camille-v13' };
 const OLD = { al: 'logic-lab', ap: 'atelier-v5', lt: 'lt-camille-v10' };
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); } };
 const use = (w) => execSync('ln -sfn ' + w + ' /tmp/lc-srv');

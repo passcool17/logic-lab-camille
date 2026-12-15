@@ -5,7 +5,7 @@ import {
   phraseToFormula,
   GLOSSARY,
   KIND_GLOSS,
-} from './logic.js?v=ll-v6';
+} from './logic.js?v=ll-v7';
 import {
   LESSONS,
   EXERCISES,
@@ -13,8 +13,8 @@ import {
   saveProgress,
   gradeExercise,
   exerciseStats,
-} from './learn.js?v=ll-v6';
-import { initLiens, section, constellation, parseHash, highlight, noteRetour } from './liens.js?v=ll-v6';
+} from './learn.js?v=ll-v7';
+import { initLiens, section, constellation, parseHash, highlight, noteRetour } from './liens.js?v=ll-v7';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -850,7 +850,7 @@ function route() {
     setTab('lecons', true);
     target = learn.openExercise(id);
   } else if (view === 'accueil') {
-    target = $('#accueil-foot');
+    target = $('#lk-footer') || $('#accueil-foot'); // le début du bloc des liens, pas la dernière ligne de la page
   } else if (['validite', 'table', 'analyser', 'lecons'].includes(view)) {
     setTab(view, true);
   }

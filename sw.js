@@ -1,14 +1,14 @@
 /* Atelier Logique : service worker versionné. Changer CACHE (et les ?v= de index.html et js/app.js) à chaque publication. */
-const CACHE = 'logic-lab-v6';
+const CACHE = 'logic-lab-v7';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=ll-v6',
-  './liens.css?v=ll-v6',
-  './js/app.js?v=ll-v6',
-  './js/logic.js?v=ll-v6',
-  './js/learn.js?v=ll-v6',
-  './js/liens.js?v=ll-v6',
+  './style.css?v=ll-v7',
+  './liens.css?v=ll-v7',
+  './js/app.js?v=ll-v7',
+  './js/logic.js?v=ll-v7',
+  './js/learn.js?v=ll-v7',
+  './js/liens.js?v=ll-v7',
   './liens.json',
   './favicon.svg',
   './manifest.webmanifest',

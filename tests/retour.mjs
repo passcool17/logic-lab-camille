@@ -37,7 +37,8 @@ const check = (hdr) => {
   if (!(a.top >= 0 && a.bottom <= innerHeight && a.height >= 44)) out.err += ' pastille hors écran ou < 44 px';
   const hit = document.elementFromPoint(a.left + a.width / 2, a.top + a.height / 2);
   if (!hit || !chip.contains(hit)) out.err += ' pastille couverte';
-  const sel = 'a[href], button, input, select, textarea, summary, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])';
+  // Contrôles, plus les titres et la ligne « Tu es ici » : rien ne doit être coupé par le bas de la bande.
+  const sel = 'a[href], button, input, select, textarea, summary, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"]), h2, h3, .lk-const-here';
   for (const e of document.querySelectorAll(sel)) {
     if (bar.contains(e) || e.closest('dialog:not([open])') || e.closest('[hidden]')) continue;
     const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;

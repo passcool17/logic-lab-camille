@@ -11,7 +11,7 @@ const LIVE = ROOT.startsWith('https:');
 const SHOTS = process.env.SHOTS || '/workspace/liens-camille/shots/' + (LIVE ? 'live' : 'local');
 fs.mkdirSync(SHOTS, { recursive: true });
 const PATH = { al: 'logic-lab-camille/', ap: 'atelier-preuves/', lt: 'logic-theorist-camille/' };
-const CACHE = { al: 'logic-lab-v6', ap: 'atelier-v8', lt: 'lt-camille-v13' };
+const CACHE = { al: 'logic-lab-v7', ap: 'atelier-v8', lt: 'lt-camille-v13' };
 const APPS = LIVE ? ['al', 'ap', 'lt'] : ['al', 'lt'];
 const DEEP = { al: ['glossaire/syllogisme-hypothetique', 'LL3'], ap: ['theoreme/2.06', 'LA2'], lt: ['ch4/p206', 'LL3'] };
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
