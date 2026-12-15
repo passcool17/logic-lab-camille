@@ -171,10 +171,54 @@ export function noteRetour() {
   renderRetour();
 }
 // Mise en évidence d'un élément atteint par lien profond.
+// Bas réel de ce qui reste collé en haut : barre du haut (si collante) + bande de retour, mesurés à chaque fois.
+function stuckBottom() {
+  const h = document.querySelector(HEADER);
+  let b = h && /sticky|fixed/.test(getComputedStyle(h).position) ? h.offsetHeight : 0;
+  if (barEl && barEl.isConnected) b += barEl.offsetHeight;
+  return b;
+}
 export function highlight(el) {
   if (!el) return false;
-  // « start » + scroll-padding-top : la cible arrive juste sous la barre du haut et la bande de retour.
-  el.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
+  placeRetour();
+  // La cible arrive juste sous la barre du haut et la bande de retour (hauteurs réelles, pas une valeur fixe).
+  // Puis on revérifie : la mise en page peut encore bouger (rendu, polices, bande qui apparaît).
+  let touched = false;
+  const stop = () => { touched = true; };
+  addEventListener('touchstart', stop, { once: true, passive: true });
+  addEventListener('wheel', stop, { once: true, passive: true });
+  addEventListener('keydown', stop, { once: true });
+  // Marge de 8 px sous la bande, ou moins si l'élément d'avant est plus proche : il reste alors entièrement caché, jamais coupé.
+  const offset = () => {
+    const p = el.previousElementSibling;
+    let g = 8;
+    if (p) { const gp = el.getBoundingClientRect().top - p.getBoundingClientRect().bottom; if (gp >= 0 && gp < 8) g = gp; }
+    return stuckBottom() + g;
+  };
+  // Si un bouton (même dans une autre colonne) serait coupé par le bas de la bande, on remonte un peu pour le montrer en entier.
+  const revealCut = (y) => {
+    const line0 = stuckBottom();
+    const ctrls = [...document.querySelectorAll('a[href], button, summary, input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+      .filter((c) => !c.closest('dialog, .lk-retour-bar, [hidden]') && c.offsetParent !== null)
+      .map((c) => { const r = c.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; });
+    for (let i = 0; i < 4; i++) {
+      const line = y + line0;
+      const cut = ctrls.filter(([t, bt]) => t < line - 0.5 && bt > line + 0.5);
+      if (!cut.length) break;
+      y = Math.max(0, Math.min(...cut.map(([t]) => t)) - line0);
+    }
+    return y;
+  };
+  const place = (behavior) => {
+    if (touched || !el.isConnected) return;
+    const off = offset();
+    const top = el.getBoundingClientRect().top;
+    if (behavior === 'check' && top >= off - 1 && Math.abs(revealCut(Math.max(0, scrollY + top - off)) - scrollY) <= 2) return;
+    if (behavior === 'check' && top > off && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) return; // bas de page : on ne peut pas monter plus
+    scrollTo({ top: revealCut(Math.max(0, scrollY + top - off)), behavior: behavior === 'check' ? 'auto' : behavior });
+  };
+  place(reduced() ? 'auto' : 'smooth');
+  for (const t of [450, 1000, 1800]) setTimeout(() => place('check'), t);
   el.classList.remove('lk-hl'); void el.offsetWidth; el.classList.add('lk-hl');
   setTimeout(() => el.classList.remove('lk-hl'), 2600);
   return true;

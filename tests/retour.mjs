@@ -17,6 +17,7 @@ const MID = {
   lt: JSON.stringify({ v: 1, chapter: 4, completed: { ch1: true, ch2: true, ch3: true }, proofs: { p208: true }, badges: ['ch-ch1', 'ch-ch2', 'ch-ch3', 'proof-p208'], helpUsed: {}, settings: { reduceMotion: false, muted: true, music: 0.5, sfx: 0.8, proofMode: 'guided' }, updatedAt: 1765700000000 }),
 };
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+let targets = 0;
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); } };
 const errs = [];
 // Toutes les arrivées distinctes : (appli cible, élément cible, appli d'origine, élément d'origine).
@@ -53,6 +54,7 @@ const check = (hdr) => {
 for (const [vw, vh, ori] of [[412, 915, 'portrait'], [915, 412, 'paysage']]) for (const partie of ['vide', 'en cours']) {
   const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'fr-CA', serviceWorkers: 'block' });
   const page = await ctx.newPage();
+  const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   page.on('pageerror', (e) => errs.push(ori + ' PAGEERROR ' + e.message));
   page.on('console', (m) => { if (m.type() === 'error') errs.push(ori + ' ' + m.text()); });
   for (const app of ['ap', 'lt']) { await page.goto(ROOT + PATH[app]); await page.evaluate(([k, v]) => { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); }, [SAVE[app], partie === 'vide' ? null : MID[app]]); }
@@ -64,7 +66,12 @@ for (const [vw, vh, ori] of [[412, 915, 'portrait'], [915, 412, 'paysage']]) for
       await page.goto(ROOT + PATH[T.app] + '#/' + T.cible + '?de=' + A.app + '&retour=' + encodeURIComponent(an));
       await page.waitForSelector('.lk-retour-bar .lk-retour-a', { timeout: 12000 });
       await page.waitForTimeout(1100);
+      await page.evaluate(() => { window.__lkT = document.querySelector('.lk-hl'); });
       const r = await page.evaluate(check, HEADER[T.app]);
+      await page.waitForTimeout(1300);
+      const tg = await page.evaluate(() => { const e = window.__lkT, bar = document.querySelector('.lk-retour-bar'); if (!e || !bar) return 'aucune'; const r = e.getBoundingClientRect(), b = bar.getBoundingClientRect(); return r.top >= b.bottom - 0.5 ? 'ok' : 'cible ' + Math.round(r.top) + ' px, bande jusqu’à ' + Math.round(b.bottom) + ' px'; });
+      ok(tg === 'ok' || tg === 'aucune', tag + ' : ' + tg);
+      if (tg === 'ok') targets++;
       ok(!r.err, tag + ' :' + r.err);
       ok(r.covered.length === 0, tag + ' : contrôles cachés par la pastille : ' + r.covered.join(' | '));
       if (shots < 4 && partie === 'en cours' && (T.app === 'al' || shots < 2)) { await page.screenshot({ path: SHOTS + '/' + ori + '-' + T.app + '-' + T.cible.replace(/\//g, '_') + '.png' }); shots++; }
@@ -113,6 +120,32 @@ for (const [vw, vh, ori] of [[412, 915, 'portrait'], [915, 412, 'paysage']]) for
   }
   await ctx.close();
 }
+// Bug 2 : une leçon ou un exercice de l'Atelier Logique ouvert par lien ne change pas la progression (logic-lab-learn-v3).
+{
+  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  const K = 'logic-lab-learn-v3';
+  await page.goto(ROOT + PATH.al); await page.waitForTimeout(600);
+  const seed = JSON.stringify({ v: 3, lessonsSeen: ['toujours'], lastLesson: 'toujours', exercises: {} });
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [K, seed]);
+  const before = await page.evaluate((k) => localStorage.getItem(k), K);
+  const cibles = [...new Set(D.liens.flatMap((l) => [l.a, l.b]).filter((e) => e.app === 'al').flatMap((e) => e.ancres || [e.cible]).filter((c) => /^(lecons|cahier)\//.test(c)))];
+  for (const c of cibles) {
+    await page.goto('about:blank'); await page.goto(ROOT + PATH.al + '#/' + c + '?de=ap&retour=accueil');
+    await page.waitForSelector('.lk-retour-bar', { timeout: 12000 }); await page.waitForTimeout(800);
+    ok(await page.evaluate((k) => localStorage.getItem(k), K) === before, 'AL : progression changée par le lien ' + c);
+  }
+  // Règle normale inchangée : toucher « Leçon suivante » marque bien la leçon.
+  await page.goto('about:blank'); await page.goto(ROOT + PATH.al + '#/lecons/toujours?de=ap&retour=accueil');
+  await page.waitForSelector('#lecons-view .lesson-dot:not(.current)', { timeout: 12000 });
+  await page.click('#lecons-view .lesson-dot:not(.current)'); // navigation normale : un point de leçon
+  await page.waitForTimeout(300);
+  const after = JSON.parse(await page.evaluate((k) => localStorage.getItem(k), K));
+  ok(after.lessonsSeen.length > 1, 'AL : toucher une leçon ne la marque plus (règle normale cassée)');
+  console.log('Bug 2 : ' + cibles.length + ' leçon(s)/exercice(s) par lien vérifiés : ' + cibles.join(', '));
+  await ctx.close();
+}
+console.log('Cibles entièrement sous la bande : ' + targets);
 await browser.close();
 ok(errs.length === 0, 'erreurs console : ' + errs.slice(0, 5).join(' || '));
 console.log((fail ? 'ÉCHEC' : 'OK') + ' : ' + pass + ' / ' + (pass + fail) + ' vérifications réussies (' + ROOT + ')');

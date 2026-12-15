@@ -5,7 +5,7 @@ import {
   phraseToFormula,
   GLOSSARY,
   KIND_GLOSS,
-} from './logic.js?v=ll-v5';
+} from './logic.js?v=ll-v6';
 import {
   LESSONS,
   EXERCISES,
@@ -13,8 +13,8 @@ import {
   saveProgress,
   gradeExercise,
   exerciseStats,
-} from './learn.js?v=ll-v5';
-import { initLiens, section, constellation, parseHash, highlight, noteRetour } from './liens.js?v=ll-v5';
+} from './learn.js?v=ll-v6';
+import { initLiens, section, constellation, parseHash, highlight, noteRetour } from './liens.js?v=ll-v6';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -648,13 +648,16 @@ function initLearn() {
     });
   });
 
-  function renderLessons() {
+  // markSeen = false : leçon ouverte par un lien d'une autre appli, elle ne compte pas comme vue (QA bug 2).
+  function renderLessons(markSeen = true) {
     const lesson = LESSONS[lessonIndex];
-    progress.lastLesson = lesson.id;
-    if (!progress.lessonsSeen.includes(lesson.id)) {
-      progress.lessonsSeen.push(lesson.id);
+    if (markSeen) {
+      progress.lastLesson = lesson.id;
+      if (!progress.lessonsSeen.includes(lesson.id)) {
+        progress.lessonsSeen.push(lesson.id);
+      }
+      persist();
     }
-    persist();
     const body = lesson.body.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
     const dots = LESSONS.map((l, i) => {
       const cls = i === lessonIndex ? 'current' : (progress.lessonsSeen.includes(l.id) ? 'seen' : '');
@@ -796,7 +799,7 @@ function initLearn() {
       if (i < 0) return null;
       setMode('lecons');
       lessonIndex = i;
-      renderLessons();
+      renderLessons(false);
       return leconsView;
     },
     openExercise(id) {

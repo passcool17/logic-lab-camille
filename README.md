@@ -24,7 +24,7 @@ npm test
 npm run test:ui
 ```
 
-Version actuelle : ll-v5 (?v= de index.html ; cache du service worker logic-lab-v5).
+Version actuelle : ll-v6 (?v= de index.html ; cache du service worker logic-lab-v6).
 
 ## Live
 
@@ -47,3 +47,9 @@ Le bloc « Pour t’entraîner » est remplacé par ce pied de page commun. Un l
 ### Correctifs QA du 14 déc. 2026 (ll-v5)
 
 - La pastille « ← Retour à … » est maintenant dans une bande collée sous la barre du haut, dans le flux de la page : elle pousse le contenu et ne se pose plus sur un bouton (vérifié en portrait 412x915 et en paysage 915x412, avec elementFromPoint sur tous les contrôles, par tests/retour.mjs). L’élément visé arrive juste sous la bande.
+
+### Correctifs du 14 déc. 2026, soir (ll-v6)
+
+- À l'arrivée d'un lien, l'élément visé est placé sous la barre du haut et la bande de retour d'après leur hauteur réelle (mesurée), puis revérifié à 0,45 s, 1 s et 1,8 s si la page bouge encore (sauf si l'utilisateur a déjà fait défiler).
+- Service worker : il n'efface que ses propres anciens caches. Les très vieux service workers (avant les liens) effacent encore les caches des autres applis du site tant qu'ils ne sont pas remplacés ; la nouvelle version les remplace à la première visite (voir tests/old-sw.mjs).
+- Une leçon ouverte par un lien d'une autre appli ne compte plus comme vue (la progression logic-lab-learn-v3 ne change pas) ; la navigation normale marque les leçons comme avant.
