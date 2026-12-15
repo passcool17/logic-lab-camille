@@ -24,7 +24,7 @@ npm test
 npm run test:ui
 ```
 
-Version actuelle : ll-v4 (?v= de index.html ; cache du service worker logic-lab-v4).
+Version actuelle : ll-v5 (?v= de index.html ; cache du service worker logic-lab-v5).
 
 ## Live
 
@@ -40,6 +40,10 @@ Les 3 applis (Atelier Logique, L’atelier des preuves, Logic Theorist · Camill
 - pied de page commun « Les 3 applis de Camille » ;
 - `liens.json`, `js/liens.js` et `liens.css` sont dans le cache du service worker (hors ligne, aucune requête externe).
 
-Tests : `node tests/liens.mjs` (tous les liens dans les deux sens, puce retour, sauvegarde intacte, glisser, clair/sombre) et `node tests/offline.mjs` (hors ligne). Ils utilisent `playwright-core` et `/usr/bin/google-chrome`, avec un serveur statique sur le dossier parent des 3 dépôts (racine `http://127.0.0.1:38791/` par défaut, ou en argument : `node tests/liens.mjs https://passcool17.github.io/`).
+Tests : `node tests/liens.mjs` (tous les liens dans les deux sens, puce retour, sauvegarde intacte, glisser, clair/sombre) , `node tests/offline.mjs` (hors ligne) et `node tests/retour.mjs` (pastille de retour qui ne cache aucun contrôle, PL5 seulement après la preuve). Ils utilisent `playwright-core` et `/usr/bin/google-chrome`, avec un serveur statique sur le dossier parent des 3 dépôts (racine `http://127.0.0.1:38791/` par défaut, ou en argument : `node tests/liens.mjs https://passcool17.github.io/`).
 
 Le bloc « Pour t’entraîner » est remplacé par ce pied de page commun. Un lien vers une leçon compte comme une leçon ouverte (même effet qu’un toucher).
+
+### Correctifs QA du 14 déc. 2026 (ll-v5)
+
+- La pastille « ← Retour à … » est maintenant dans une bande collée sous la barre du haut, dans le flux de la page : elle pousse le contenu et ne se pose plus sur un bouton (vérifié en portrait 412x915 et en paysage 915x412, avec elementFromPoint sur tous les contrôles, par tests/retour.mjs). L’élément visé arrive juste sous la bande.

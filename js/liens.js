@@ -45,9 +45,10 @@ function chip(l, there, from) {
   return '<li><button type="button" class="lk-chip" data-lk="' + l.id + '" data-lk-from="' + esc(from) + '" aria-haspopup="dialog"><span class="lk-ico lk-' + t.app + '">' + APP_ICON[t.app](22) + '</span><span class="lk-txt"><span class="lk-app">' + esc(ap.nom) + '</span><span class="lk-t">' + esc(t.court) + '</span></span><span class="lk-badge lk-' + l.etiquette + '">' + esc(D.etiquettes[l.etiquette]) + '</span></button></li>';
 }
 // Section « Liens avec les autres applis » pour un ou plusieurs éléments (chaîne vide s'il n'y a aucun lien).
-export function section(anchors, id) {
+// skip (facultatif) : (lien) => true pour ne pas montrer ce lien ici (ex. PL5 avant la preuve).
+export function section(anchors, id, skip) {
   const seen = new Set(), items = [];
-  for (const a of [].concat(anchors)) for (const l of linksFor(a)) if (!seen.has(l.id)) { seen.add(l.id); items.push(chip(l, sideOf(l, a)[1], a)); }
+  for (const a of [].concat(anchors)) for (const l of linksFor(a)) if (!seen.has(l.id) && !(skip && skip(l))) { seen.add(l.id); items.push(chip(l, sideOf(l, a)[1], a)); }
   if (!items.length) return '';
   return '<section class="lk-sec"' + (id ? ' id="' + id + '"' : '') + ' aria-label="Liens avec les autres applis"><p class="lk-h">' + SVG(I.link, 18) + '<span>' + esc('Liens avec les autres applis') + '</span></p><ul class="lk-list">' + items.join('') + '</ul></section>';
 }
@@ -129,25 +130,34 @@ function offlineGuard(e) {
   });
 }
 
-// ---- Pastille « Retour à … » : fixe, juste sous la barre du haut (collante), donc toujours visible.
+// ---- Pastille « Retour à … » : dans une bande collée sous la barre du haut, dans le flux normal.
+// La bande pousse le contenu (elle ne se pose jamais sur un bouton) et reste visible en défilant,
+// comme la barre du haut ; scroll-padding-top garde les cibles des liens sous la bande.
 const RKEY = 'liens.retour.' + location.pathname;
-let chipEl;
-// Une cale de la hauteur de la pastille, juste sous la barre du haut : à l'arrivée, la pastille ne cache pas le titre.
+let chipEl, barEl, padBefore = null;
 export function placeRetour() {
   const h = document.querySelector(HEADER);
-  let gap = document.querySelector('.lk-retour-space');
-  if (!chipEl) { gap?.remove(); return; }
-  chipEl.style.top = Math.max(8, Math.round(h ? Math.min(h.getBoundingClientRect().bottom, h.offsetHeight + 12) : 0) + 6) + 'px';
-  if (!h) return;
-  if (!gap) { gap = document.createElement('div'); gap.className = 'lk-retour-space'; gap.setAttribute('aria-hidden', 'true'); }
-  if (h.nextElementSibling !== gap) h.after(gap);
-  gap.style.height = (chipEl.offsetHeight + 8) + 'px';
+  const root = document.documentElement;
+  if (!chipEl) {
+    barEl?.remove(); barEl = null;
+    if (padBefore !== null) { root.style.scrollPaddingTop = padBefore; padBefore = null; }
+    return;
+  }
+  if (!barEl) { barEl = document.createElement('div'); barEl.className = 'lk-retour-bar'; }
+  if (chipEl.parentElement !== barEl) barEl.append(chipEl);
+  if (h) { if (h.nextElementSibling !== barEl) h.after(barEl); }
+  else if (!barEl.isConnected) document.body.prepend(barEl);
+  const top = h && /sticky|fixed/.test(getComputedStyle(h).position) ? h.offsetHeight : 0;
+  barEl.style.top = top + 'px';
+  if (h) { const bg = getComputedStyle(h).backgroundColor; if (bg && !/rgba?\(0, 0, 0, 0\)|transparent/.test(bg)) barEl.style.setProperty('--lk-bar-bg', bg); }
+  if (padBefore === null) padBefore = root.style.scrollPaddingTop;
+  root.style.scrollPaddingTop = (top + barEl.offsetHeight + 8) + 'px';
 }
 function readRetour() { try { const r = JSON.parse(sessionStorage.getItem(RKEY) || 'null'); return r && D.applis[r.de] && r.de !== APP ? r : null; } catch { return null; } }
 function renderRetour() {
   const r = readRetour();
   if (!r) { chipEl?.remove(); chipEl = null; placeRetour(); return; }
-  if (!chipEl) { chipEl = document.createElement('div'); chipEl.className = 'lk-retour'; document.body.append(chipEl); }
+  if (!chipEl) { chipEl = document.createElement('div'); chipEl.className = 'lk-retour'; }
   const ap = D.applis[r.de];
   chipEl.innerHTML = '<a class="lk-retour-a" data-lk-to="' + r.de + '" href="' + esc(urlTo(r.de, r.retour)) + '">' + SVG(I.back, 18) + '<span class="lk-ico lk-' + r.de + '">' + APP_ICON[r.de](18) + '</span><span>' + esc('Retour à ' + ap.court) + '</span></a><button type="button" class="lk-retour-x" aria-label="' + esc('Masquer le retour') + '">' + SVG(I.x, 18) + '</button><p class="lk-off" role="status" hidden></p>';
   chipEl.querySelector('.lk-retour-x').onclick = () => { try { sessionStorage.removeItem(RKEY); } catch { /* rien */ } chipEl.remove(); chipEl = null; placeRetour(); buzz(); };
@@ -163,7 +173,8 @@ export function noteRetour() {
 // Mise en évidence d'un élément atteint par lien profond.
 export function highlight(el) {
   if (!el) return false;
-  el.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+  // « start » + scroll-padding-top : la cible arrive juste sous la barre du haut et la bande de retour.
+  el.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
   el.classList.remove('lk-hl'); void el.offsetWidth; el.classList.add('lk-hl');
   setTimeout(() => el.classList.remove('lk-hl'), 2600);
   return true;

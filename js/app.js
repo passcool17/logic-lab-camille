@@ -5,7 +5,7 @@ import {
   phraseToFormula,
   GLOSSARY,
   KIND_GLOSS,
-} from './logic.js?v=ll-v4';
+} from './logic.js?v=ll-v5';
 import {
   LESSONS,
   EXERCISES,
@@ -13,8 +13,8 @@ import {
   saveProgress,
   gradeExercise,
   exerciseStats,
-} from './learn.js?v=ll-v4';
-import { initLiens, section, constellation, parseHash, highlight, noteRetour } from './liens.js?v=ll-v4';
+} from './learn.js?v=ll-v5';
+import { initLiens, section, constellation, parseHash, highlight, noteRetour } from './liens.js?v=ll-v5';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];

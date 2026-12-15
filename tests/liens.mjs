@@ -75,6 +75,9 @@ async function onTarget(page, app, cible, id) {
 }
 
 // ---------- 1. Chaque lien, dans les deux sens, depuis chaque ancre ----------
+// Lien PL5 (théorème commun) : affiché des deux côtés seulement une fois le théorème prouvé. Pour ces parcours, les 2 parties ont les 8 théorèmes prouvés.
+const LT_SAVE_ALL = JSON.stringify({ v: 1, chapter: 4, completed: { ch1: true, ch2: true, ch3: true }, proofs: { p207: true, p202: true, p201: true, p203: true, p206: true, p208: true, p22: true, p211: true }, badges: [], helpUsed: {}, settings: { reduceMotion: false, muted: true, music: 0.5, sfx: 0.8, proofMode: 'guided' }, updatedAt: 1765700000000 });
+const AP_SAVE_ALL = JSON.stringify({ v: 1, proven: ['*2.07', '*2.02', '*2.01', '*2.03', '*2.06', '*2.08', '*2.2', '*2.11'], notation: 'simple', seenIntro: [1, 2], seenTuto: true, audio: { music: 0.5, sfx: 0.8, muted: true }, best: {} });
 const runs = [];
 for (const l of D.liens) { if (l.placement === 'constellation') continue; for (const [h, t] of [['a', 'b'], ['b', 'a']]) for (const an of ancres(l[h])) runs.push({ l, h, t, an }); }
 console.log('Parcours de liens : ' + runs.length);
@@ -84,6 +87,8 @@ for (const { l, h, t, an } of runs) {
   const A = l[h], T = l[t], tag = l.id + ' ' + A.app + ':' + an + ' → ' + T.app + ':' + T.cible;
   const page = await pageOf(ctx, tag);
   try {
+    const pl5 = /^PL5-/.test(l.id);
+    if (pl5) { await page.goto(ROOT + PATH.lt); await page.evaluate(([x, y]) => { localStorage.setItem('lt.camille.v1', x); localStorage.setItem('atelier-preuves-v1', y); }, [LT_SAVE_ALL, AP_SAVE_ALL]); await page.goto('about:blank'); } // about:blank : sinon le lien profond n'est qu'un changement de # et la partie en mémoire reste l'ancienne
     await page.goto(url(A.app, an));
     const chip = page.locator(chipSel(l.id, an)).first();
     await chip.waitFor({ state: 'attached', timeout: 12000 });
@@ -115,6 +120,7 @@ for (const { l, h, t, an } of runs) {
     ok(back === 'ok', tag + ' : retour ' + back);
     ok(!(await page.$('.lk-retour')), tag + ' : pastille encore là après le retour');
   } catch (e) { ok(false, tag + ' : ' + e.message.split('\n')[0]); }
+  if (/^PL5-/.test(l.id)) { try { await page.goto(ROOT + PATH.lt); await page.evaluate(() => { localStorage.removeItem('lt.camille.v1'); localStorage.removeItem('atelier-preuves-v1'); }); } catch { /* rien */ } }
   await page.close();
 }
 await ctx.close();
